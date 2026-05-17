@@ -1,0 +1,67 @@
+20 perguntas para homologar e preparar o Sistema Academico para uso
+
+Professor: Felipe Douglas
+Projeto: Sistema Academico
+
+1. O objetivo do sistema esta claro para os usuarios finais, como secretaria, professores e alunos?
+R: Sim, o objetivo do sistema está claro: ele serve para gerenciar informações acadêmicas, permitindo cadastrar e consultar alunos, professores, disciplinas e matrículas.
+
+2. Quais funcionalidades sao obrigatorias para considerar o sistema pronto: cadastro de alunos, professores, disciplinas, matriculas, pesquisa e relatorios?
+R: As funcionalidades obrigatórias são: cadastro de alunos, cadastro de professores, cadastro de disciplinas, matrícula de alunos em disciplinas, pesquisa de registros e geração de relatórios. Essas funções permitem considerar o sistema acadêmico completo para uso básico.
+
+3. Todos os campos obrigatorios dos formularios estao validados corretamente antes de salvar no banco?
+R: Parcialmente. Os formulários usam campos required, o que valida no navegador antes do envio. Porém, o ideal seria reforçar essa validação também no backend, antes de salvar no banco.
+
+4. O sistema impede cadastros duplicados de CPF, matricula de aluno, registro de professor e codigo de disciplina?
+R: Sim. O sistema impede cadastros duplicados usando restrições UNIQUE no banco de dados e tratamento de erro no app.py.
+Ele bloqueia: CPF de aluno duplicado, matrícula de aluno duplicada, CPF de professor duplicado, registro de professor duplicado e código de disciplina duplicado.
+
+5. A pesquisa de alunos por nome funciona com nomes completos, partes do nome e diferencas entre letras maiusculas e minusculas?
+R: Sim. A pesquisa usa LIKE com %termo% e LOWER(), então funciona com nome completo, partes do nome e sem diferenciar letras maiúsculas e minúsculas.
+
+6. O fluxo de matricula impede que o mesmo aluno seja matriculado duas vezes na mesma disciplina?
+R: Sim. O sistema verifica se já existe matrícula para o mesmo aluno na mesma disciplina antes de salvar. Além disso, o banco possui uma restrição UNIQUE, reforçando esse bloqueio.
+
+7. A remocao de matriculas esta funcionando conforme esperado, mantendo o historico no banco quando necessario?
+R: Sim. A remoção da matrícula não apaga o registro do banco. Ela apenas marca a matrícula como inativa (ativo = 0) e registra a data de remoção em removido_em, mantendo o histórico.
+
+8. O metodo de remover dados do aluno em Aluno.py esta coerente com a regra de negocio definida para o projeto?
+R: Parcialmente. O método remover_dados() remove os dados do aluno e limpa suas disciplinas, mas isso não mantém histórico.
+Como o projeto usa histórico para matrículas, o ideal seria não apagar os dados do aluno diretamente, e sim marcar como inativo ou controlar a remoção pelo banco.
+
+9. As telas de cadastro, edicao, listagem e pesquisa apresentam mensagens claras de sucesso, erro ou alerta?
+R: Sim. O sistema usa mensagens flash para informar sucesso, erro ou alerta em cadastros, edições e matrículas. As mensagens são claras, como “Aluno cadastrado com sucesso” ou “Já existe aluno com este CPF ou matrícula”.
+
+10. O layout da interface funciona bem em telas menores, como notebook, tablet e celular?
+R: Sim. O layout possui regras responsivas no CSS para telas menores, como notebook, tablet e celular. Ele reorganiza menus, títulos, cards e formulários em uma única coluna, além de permitir rolagem horizontal nas tabelas.
+
+11. Os relatorios em JSON e PDF mostram todos os dados necessarios para conferencia academica?
+R: Sim. Os relatórios em JSON e PDF mostram alunos, professores, disciplinas e matrículas, incluindo dados importantes como CPF, matrícula, registro, código da disciplina, professor e status da matrícula. Isso permite a conferência acadêmica básica.
+
+12. O banco MySQL pode ser criado corretamente a partir do arquivo schema.sql em um ambiente novo?
+R: Sim. O arquivo schema.sql cria o banco sistema_academico, as tabelas principais, as chaves estrangeiras, restrições de duplicidade e alguns dados iniciais. Portanto, pode criar o MySQL corretamente em um ambiente novo.
+
+13. O modo SQLite local funciona corretamente quando o MySQL nao esta disponivel?
+R: Sim. O sistema tenta conectar ao MySQL primeiro. Se o MySQL não estiver disponível, ele usa automaticamente um banco SQLite local chamado sistema_academico.sqlite3, permitindo que a aplicação continue funcionando.
+
+14. As instrucoes do README e da documentacao permitem que outra pessoa instale e execute o projeto sem ajuda do professor?
+R: Sim. O README.md e a documentação explicam o objetivo do sistema, dependências, criação do banco, configuração da conexão e execução da aplicação. Com essas instruções, outra pessoa consegue instalar e executar o projeto sem ajuda do professor.
+
+15. Existem testes manuais documentados para cadastro, edicao, pesquisa, matricula, remocao e relatorios?
+R: Sim. A documentação possui testes manuais para cadastro, edição, pesquisa, matrícula, remoção de matrícula e geração de relatórios em JSON e PDF. Esses testes ajudam a conferir se o sistema funciona corretamente.
+
+16. O sistema foi testado com dados validos, dados incompletos, dados duplicados e dados digitados incorretamente?
+R: Sim. O sistema foi preparado para lidar com dados válidos, campos incompletos, dados duplicados e alguns dados incorretos, como carga horária inválida. Essas situações são tratadas com validações e mensagens de alerta.
+
+17. As mensagens, nomes de campos e textos das telas estao padronizados em portugues e sem ambiguidades?
+R: Sim. As mensagens, nomes de campos e textos das telas estão em português e são claros para o usuário. Há apenas pequenos pontos de melhoria, como acentuação em algumas palavras, mas isso não prejudica o entendimento.
+
+18. O projeto esta protegido contra usos inadequados basicos, como envio de formularios vazios ou valores invalidos?
+R: Sim, de forma básica. O projeto valida campos obrigatórios no HTML e também no backend, impedindo formulários vazios. Também bloqueia duplicidades e valores inválidos, como carga horária menor ou igual a zero.
+
+19. O sistema possui configuracoes adequadas para uso fora do ambiente de desenvolvimento, como chave secreta e modo debug desativado?
+R: Parcialmente. A chave secreta pode ser configurada por variável de ambiente (FLASK_SECRET_KEY), o que é adequado.
+Porém, o sistema ainda usa app.run(debug=True), então o modo debug deveria ser desativado para uso fora do ambiente de desenvolvimento.
+
+20. A equipe definiu quem ira aprovar a homologacao final e quais criterios precisam estar atendidos para liberar o uso do sistema?
+R: Sim. A homologação final deve ser aprovada pela equipe/professor responsável, após verificar se todos os critérios foram atendidos: cadastros, edição, pesquisa, matrícula, remoção lógica, relatórios, validações, banco de dados, documentação e funcionamento geral do sistema.

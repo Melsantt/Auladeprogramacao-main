@@ -1,0 +1,83 @@
+20 perguntas sobre orientacao a objetos no Sistema Academico
+
+Projeto: Sistema Academico
+
+1. O que e uma classe e quais classes foram criadas neste projeto?
+R: Uma classe é um modelo usado para criar objetos com atributos e métodos.
+Neste projeto foram criadas as classes: Pessoa, Aluno, Professor, Disciplina e SistemaAcademico.
+
+2. O que e um objeto e quais objetos sao instanciados na funcao main de Sistema_academico.py?
+R: Um objeto é uma instância de uma classe, ou seja, um elemento criado a partir de um modelo.
+Na função main, são instanciados os objetos: sistema, professor, aluno_1, aluno_2 e disciplina.
+
+3. Qual e a responsabilidade da classe Pessoa dentro do projeto?
+R: A classe Pessoa é responsável por armazenar os dados comuns de uma pessoa no sistema, como nome e cpf. Ela serve como classe base para Aluno e Professor.
+
+4. Por que Aluno e Professor herdam da classe Pessoa?
+R: Aluno e Professor herdam de Pessoa porque ambos possuem dados comuns, como nome e cpf. Assim, o projeto evita repetição de código e reaproveita atributos da classe base.
+
+5. Quais atributos a classe Aluno recebe diretamente da classe Pessoa?
+R: A classe Aluno recebe diretamente da classe Pessoa os atributos nome e cpf
+
+6. Quais atributos sao especificos da classe Aluno?
+R: Os atributos específicos da classe Aluno são: matricula, curso, disciplinas, ativo e removido_em.
+
+7. Quais atributos sao especificos da classe Professor?
+R: Os atributos específicos da classe Professor são: registro, area e disciplinas.
+
+8. Qual e a responsabilidade da classe Disciplina no sistema?
+R: A classe Disciplina é responsável por representar uma disciplina do sistema, armazenando nome, código, carga horária, professor responsável e alunos matriculados. Ela também controla a matrícula de alunos na disciplina.
+
+9. Como o metodo super() e utilizado nos construtores de Aluno e Professor?
+R: O método super() é usado em Aluno e Professor para chamar o construtor da classe Pessoa.
+
+Assim, os atributos nome e cpf são inicializados pela classe base, evitando repetição de código.
+
+10. O que o metodo __init__ faz em cada classe do projeto?
+R: O método __init__ inicializa os atributos de cada classe.
+No projeto:
+Pessoa: inicializa nome e cpf.
+Aluno: inicializa nome, cpf, matricula, curso, disciplinas, ativo e removido_em.
+Professor: inicializa nome, cpf, registro, area e disciplinas.
+Disciplina: inicializa nome, codigo, carga_horaria, professor e alunos.
+SistemaAcademico: inicializa as listas de alunos, professores e disciplinas.
+
+11. O que o metodo __str__ permite fazer ao imprimir objetos como Aluno, Professor e Disciplina?
+R: O método __str__ permite mostrar uma representação textual clara do objeto ao usar print.
+Assim, ao imprimir Aluno, Professor ou Disciplina, aparecem informações importantes como nome, CPF, matrícula, registro, curso, código e professor.
+
+12. Como acontece a associacao entre um aluno e uma disciplina?
+R: A associação acontece quando o método matricular_aluno() da classe Disciplina recebe um objeto Aluno.
+Ele adiciona o aluno à lista alunos da disciplina e também adiciona a disciplina à lista disciplinas do aluno.
+
+13. Como acontece a associacao entre um professor e uma disciplina?
+R: A associação acontece quando a disciplina recebe um professor no construtor ou pelo método definir_professor().
+Esse método define o professor da disciplina e também adiciona a disciplina à lista disciplinas do professor.
+
+14. Por que a classe Disciplina possui uma lista de alunos?
+R: A classe Disciplina possui uma lista de alunos para armazenar todos os alunos matriculados nela. Assim, o sistema consegue listar e controlar as matrículas de cada disciplina.
+
+15. Por que a classe Aluno possui uma lista de disciplinas?
+R: A classe Aluno possui uma lista de disciplinas para armazenar todas as disciplinas em que ele está matriculado. Assim, o sistema consegue consultar e listar as disciplinas de cada aluno.
+
+16. Como o metodo matricular_aluno ajuda a manter a relacao entre aluno e disciplina?
+R: O método matricular_aluno mantém a relação nos dois lados: adiciona o aluno na lista de alunos da disciplina e adiciona a disciplina na lista de disciplinas do aluno. Também evita duplicidade, pois só adiciona se o aluno ainda não estiver matriculado.
+
+17. Como o metodo definir_professor ajuda a manter a relacao entre professor e disciplina?
+R: O método definir_professor define o professor responsável pela disciplina e também adiciona essa disciplina à lista de disciplinas do professor. Assim, a relação fica registrada nos dois objetos.
+
+18. O que o metodo remover_dados da classe Aluno faz e quais atributos ele modifica?
+R: O método remover_dados remove o aluno das listas de alunos das disciplinas em que ele estava matriculado.
+Ele modifica os atributos ativo, mudando para False, e removido_em, preenchendo com a data e hora da remoção. Os dados cadastrais do aluno são mantidos.
+
+19. Qual e a responsabilidade da classe SistemaAcademico em relacao as outras classes?
+R: A classe SistemaAcademico é responsável por organizar e controlar os objetos do sistema. Ela cadastra alunos, professores e disciplinas, faz buscas, realiza matrículas, edições, listagens e gera dados para relatórios.
+
+20. Como os conceitos de classe, objeto, heranca, encapsulamento e associacao aparecem no projeto?
+R: No projeto:
+
+Classe: aparece em Pessoa, Aluno, Professor, Disciplina e SistemaAcademico.
+Objeto: aparece quando essas classes são instanciadas na função main.
+Herança: Aluno e Professor herdam de Pessoa.
+Encapsulamento: os dados e métodos ficam organizados dentro de cada classe.
+Associação: acontece entre aluno e disciplina, e entre professor e disciplina.
